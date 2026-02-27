@@ -1,0 +1,80 @@
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',system-ui,sans-serif;}
+body{line-height:1.6;color:#222;scroll-behavior:smooth;background:#f4f5f7;}
+
+/* HERO */
+.hero{
+  position:relative;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:80vh;color:white;
+  background:linear-gradient(-45deg,#0b5cff,#6c63ff,#f0a500,#6cffee);
+  background-size:400% 400%;
+  animation:gradientShift 15s ease infinite;
+}
+@keyframes gradientShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.hero-overlay{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  background:rgba(255,255,255,0.15);backdrop-filter:blur(14px);border-radius:16px;
+}
+.hero-content{position:relative;z-index:2;max-width:800px;padding:20px;}
+.hero h1{font-size:3rem;font-weight:800;margin-bottom:16px;letter-spacing:1px;animation:fadeInUp 1s ease forwards;}
+.hero p.summary{font-size:1.25rem;animation:fadeInUp 1.2s ease forwards;}
+.hero-buttons{margin-top:20px;display:flex;gap:16px;justify-content:center;}
+.micro-note{margin-top:16px;font-style:italic;font-size:0.9rem;color:white;opacity:0.9;}
+
+/* SKILLS */
+.skills{padding:80px 20px;text-align:center;}
+.skills h2{margin-bottom:40px;font-size:2rem;}
+.skill-icons{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;}
+.skill-icons div{background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);padding:16px 24px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,0.08);display:flex;flex-direction:column;align-items:center;transition:transform 0.3s;}
+.skill-icons div i{font-size:2rem;margin-bottom:8px;color:#2563eb;}
+.skill-icons div span{font-weight:600;}
+.skill-icons div:hover{transform:translateY(-6px) scale(1.05);}
+
+/* EXPERIENCE / CARDS */
+.experience{padding:80px 20px;text-align:center;}
+.experience h2{margin-bottom:40px;font-size:2rem;}
+.cards{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;}
+.card{background:rgba(255,255,255,0.85);backdrop-filter:blur(10px);border-radius:20px;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,0.08);width:300px;transition:transform 0.3s;opacity:0;}
+.card.visible{opacity:1;}
+.card:hover{transform:translateY(-10px) scale(1.03);}
+.card h3{margin-bottom:12px;}
+.card ul{margin-top:12px;list-style:none;padding-left:0;}
+.card ul li{margin-bottom:8px;position:relative;padding-left:24px;}
+.card ul li::before{content:'✔';position:absolute;left:0;color:#2563eb;}
+
+/* EDUCATION */
+.education{padding:80px 20px;text-align:center;background:#f4f5f7;}
+.education h2{margin-bottom:24px;font-size:2rem;}
+.education ul{list-style:none;padding-left:0;}
+.education ul li{margin-bottom:12px;font-weight:500;}
+
+/* PAYMENT CTA */
+.payment-cta{padding:80px 20px;text-align:center;}
+.payment-cta h2{font-size:2rem;margin-bottom:16px;}
+.payment-cta p{margin-bottom:24px;}
+.payment-buttons{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.payment .btn{background:#5B5FFF;color:white;transition:all 0.3s;}
+.payment:hover{transform:translateY(-2px);background:#3b3fc1;}
+
+/* CONTACT */
+.contact{padding:80px 20px;text-align:center;}
+.contact h2{font-size:2rem;margin-bottom:24px;}
+.contact p{margin-bottom:24px;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;background:#2563eb;color:white;text-decoration:none;font-weight:600;transition:transform 0.25s;}
+.btn:hover{transform:translateY(-2px);background:#1d4ed8;}
+.whatsapp{background:#25D366;}
+
+/* FOOTER */
+footer{text-align:center;padding:26px;background:#111;color:white;font-size:0.9rem;}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{font-size:2rem;}
+  .hero p.summary{font-size:1rem;}
+  .cards,.skill-icons,.payment-buttons{flex-direction:column;align-items:center;}
+  .card{width:90%;}
+}
